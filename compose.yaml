@@ -11,7 +11,10 @@ services:
       dockerfile: Dockerfile
     network_mode: host
     environment:
+      LD_PRELOAD: libros2_pulse.so
+      ROS_TOPIC_STATS_OUTPUT_FILE: /pulse/fusion.log
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
     volumes:
+      - /tmp/pulse:/pulse
       - ${PIROBOT_EKF_CONFIG:-./config/ekf.yaml}:/ws/config/ekf.yaml:ro
