@@ -12,6 +12,7 @@ services:
     network_mode: host
     environment:
       LD_PRELOAD: libros2_pulse.so
+      ROS_TOPIC_STATS_JITTER: "1"
       ROS_TOPIC_STATS_OUTPUT_FILE: /pulse/fusion.log
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
